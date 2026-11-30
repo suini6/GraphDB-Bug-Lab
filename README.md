@@ -9,6 +9,8 @@ This repository records both newly investigated failures and historical bugs red
 | Database | Version | Failure | Status | Case |
 |---|---|---|---|---|
 | Kuzu | 0.11.3 | Persistent `SIGFPE` in `PathPropertyProbe` after `DETACH DELETE` | Historical known issue | [View case](cases/kuzu/path-property-probe-sigfpe/) |
+| Ladybug | 0.22.3 | Superlinear relationship `CREATE + SET` | Upstream fix merged; release not independently verified | [View case](cases/ladybug/uncommitted-rel-set-superlinear/) |
+| Neo4j | 2026.10 | Supernode `DETACH DELETE`: initial relationship lock collection | Reported; proposed patch locally tested, upstream PR open | [View case](cases/neo4j/detach-delete-lock-list/) |
 
 ## Method
 

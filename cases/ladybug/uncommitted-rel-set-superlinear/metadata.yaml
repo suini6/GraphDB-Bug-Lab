@@ -1,0 +1,24 @@
+id: ladybug-uncommitted-rel-set-superlinear
+title: Superlinear relationship CREATE + SET
+database: Ladybug
+affected_versions:
+  - "0.22.3"
+platforms:
+  - Ubuntu 24.04.4 LTS x86_64
+status: reported
+source_localization: upstream-confirmed
+fix_status: merged
+fixed_release_verified: false
+root_cause:
+  file: src/storage/local_storage/local_rel_table.cpp
+  functions:
+    - LocalRelTable::findMatchingRow
+    - LocalRelTable::update
+    - LocalRelTable::delete_
+  mechanism: Repeated intersection and scanning of uncommitted relationship row lists
+  base_commit: "53a8f2aee82e87081c78dee93c495b294b9bac68"
+  merge_commit: "6584048c7cd9e4af6ae937db8be2d7c48a82588b"
+related:
+  - https://github.com/LadybugDB/ladybug/issues/1654
+  - https://github.com/LadybugDB/ladybug/pull/1663
+cve: null

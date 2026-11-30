@@ -1,0 +1,22 @@
+id: neo4j-detach-delete-lock-list
+title: Initial relationship lock collection cost in DETACH DELETE
+database: Neo4j
+affected_versions:
+  - "2026.10"
+status: reported
+source_localization: reporter-patch-supported
+fix_status: proposed-not-merged
+controlled_benchmark_verified: false
+root_cause:
+  file: community/record-storage-engine/src/main/java/org/neo4j/internal/recordstorage/RelationshipLockHelper.java
+  functions:
+    - RelationshipLockHelper.lockMultipleRelationships
+    - SortedLockList.add
+  mechanism: Repeated sorted insertion can shift existing lock IDs
+  scope: Identified bottleneck; not established as sole cause of reported hang
+  base_commit: "2994b43b44f35bf6520bd2667ab181bb76a45585"
+  patch_head: "87f339414d60db25fec5b4add0005ea9ea4498eb"
+related:
+  - https://github.com/neo4j/neo4j/issues/14036
+  - https://github.com/neo4j/neo4j/pull/14037
+cve: null
