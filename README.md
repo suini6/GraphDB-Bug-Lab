@@ -12,6 +12,18 @@ This repository records both newly investigated failures and historical bugs red
 | Ladybug | 0.22.3 | Superlinear relationship `CREATE + SET` | Upstream fix merged; release not independently verified | [View case](cases/ladybug/uncommitted-rel-set-superlinear/) |
 | Neo4j | 2026.10 | Supernode `DETACH DELETE`: initial relationship lock collection | Reported; proposed patch locally tested, upstream PR open | [View case](cases/neo4j/detach-delete-lock-list/) |
 
+## Visual case highlights
+
+| Case | Figures |
+|---|---|
+| Kuzu SIGFPE | [Failure chain](cases/kuzu/path-property-probe-sigfpe/figures/failure-chain.svg) |
+| Ladybug relationship SET | [Scaling benchmark](cases/ladybug/uncommitted-rel-set-superlinear/figures/scaling.svg) · [Lookup mechanism](cases/ladybug/uncommitted-rel-set-superlinear/figures/lookup-before-after.svg) |
+| Neo4j relationship locks | [Elapsed time](cases/neo4j/detach-delete-lock-list/figures/benchmark.svg) · [Collection mechanism](cases/neo4j/detach-delete-lock-list/figures/lock-collection.svg) |
+
+![Neo4j local elapsed-time comparison](cases/neo4j/detach-delete-lock-list/figures/benchmark.svg)
+
+Figures distinguish reported measurements from conceptual mechanisms; see each case for provenance and limitations.
+
 ## Method
 
 Each case aims to include:

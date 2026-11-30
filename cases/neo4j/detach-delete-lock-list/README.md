@@ -21,6 +21,10 @@ The original fixture, deletion query, and observations are preserved in [issue #
 | Official image | 156.171 |
 | Modified image | 2.234 |
 
+![Elapsed time before and after the proposed Neo4j patch](figures/benchmark.svg)
+
+*Figure: local measurements from PR #14037, shown on a common linear scale.*
+
 These are indicative local measurements with different storage setups, not a controlled same-storage comparison. No new benchmark was run for this archive.
 
 ## Source localization
@@ -34,6 +38,10 @@ In `RelationshipLockHelper.lockMultipleRelationships`, initial collection invoke
 The proposed patch appends the initial IDs with `addUnsorted`, excludes null references, and sorts once before acquiring locks. It leaves subsequent dynamic insertion, removal, and rewind behavior unchanged.
 
 The PR identifies and modifies this specific bottleneck. The original issue's GC and page-cache observations are not sufficient to establish a permanent stop-the-world state or a page-cache deadlock. Independent profiling and a controlled comparison remain necessary to quantify causality and the contribution of other bottlenecks.
+
+![Relationship lock collection before and after the proposed patch](figures/lock-collection.svg)
+
+*Figure: conceptual comparison of initial collection; the patch is not merged upstream.*
 
 ## Patch validation
 

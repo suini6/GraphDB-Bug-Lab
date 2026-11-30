@@ -24,6 +24,10 @@ See [repro.cypher](repro.cypher). Run each variant on a separately initialized f
 | 32,000 | 0.243 | 63.602 |
 | 64,000 | 0.456 | >120 |
 
+![Relationship write scaling, logarithmic time axis](figures/scaling.svg)
+
+*Figure: reported measurements; the dashed segment marks a timeout lower bound, not an observed completion time.*
+
 Expected: equivalent final graph contents with no pathological repeated row lookup. Observed: at 32,000 relationships the affected variant took approximately 262 times the inline variant. The original report includes equivalent Neo4j controls.
 
 ## Source-level root cause
@@ -35,6 +39,10 @@ Expected: equivalent final graph contents with no pathological repeated row look
 - [Upstream patch and explanation](https://github.com/LadybugDB/ladybug/pull/1663/files)
 
 The fix derives the local row from the relationship offset and checks membership of the row in the already sorted endpoint lists by binary search. The PR explicitly notes remaining costs for erasure and committed relationship lookup; those are not claimed fixed here.
+
+![Pre-fix and post-fix relationship lookup](figures/lookup-before-after.svg)
+
+*Figure: conceptual comparison of the old lookup and the merged upstream patch.*
 
 ## Patch validation and regression tests
 

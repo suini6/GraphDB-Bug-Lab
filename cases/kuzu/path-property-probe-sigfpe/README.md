@@ -51,6 +51,12 @@ The faulting instruction is:
 
 The divisor stored at `r15 + 8` is zero.
 
+## Failure chain visualization
+
+![Kuzu SIGFPE failure chain](figures/failure-chain.svg)
+
+*Figure: failure chain reconstructed from the recorded runtime evidence.*
+
 ## Failure chain
 
     Deleted relationship ID 1:7 enters recursive path output
